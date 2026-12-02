@@ -18,14 +18,14 @@
                 <div class="nav-caption">OVERVIEW</div>
                 @if($isLecturer)
                     <a class="nav-link {{ request()->routeIs('lecturer.dashboard') ? 'active' : '' }}" href="{{ route('lecturer.dashboard') }}"><span class="nav-icon">⌂</span>Dashboard</a>
-                    <a class="nav-link {{ request()->routeIs('lecturer.courses.*') ? 'active' : '' }}" href="{{ route('lecturer.courses.index') }}"><span class="nav-icon">▤</span>Courses & assignments</a>
+                    <a class="nav-link {{ request()->routeIs('lecturer.courses.*', 'lecturer.assignments.*') ? 'active' : '' }}" href="{{ route('lecturer.courses.index') }}"><span class="nav-icon">▤</span>Courses & assignments</a>
                     <div class="nav-caption nav-caption-spaced">ASSESSMENT</div>
-                    <a class="nav-link {{ request()->routeIs('lecturer.tasks') ? 'active' : '' }}" href="{{ route('lecturer.tasks') }}"><span class="nav-icon">☷</span>Task monitor <span class="nav-soon">SOON</span></a>
+                    <a class="nav-link {{ request()->routeIs('lecturer.tasks') ? 'active' : '' }}" href="{{ route('lecturer.tasks') }}"><span class="nav-icon">☷</span>Assignment monitor</a>
                     <a class="nav-link {{ request()->routeIs('lecturer.reports') ? 'active' : '' }}" href="{{ route('lecturer.reports') }}"><span class="nav-icon">▥</span>Contribution reports <span class="nav-soon">SOON</span></a>
                 @else
                     <a class="nav-link {{ request()->routeIs('student.dashboard') ? 'active' : '' }}" href="{{ route('student.dashboard') }}"><span class="nav-icon">⌂</span>Dashboard</a>
-                    <a class="nav-link {{ request()->routeIs('student.groups') ? 'active' : '' }}" href="{{ route('student.groups') }}"><span class="nav-icon">♧</span>Group workspace <span class="nav-soon">SOON</span></a>
-                    <a class="nav-link {{ request()->routeIs('student.tasks') ? 'active' : '' }}" href="{{ route('student.tasks') }}"><span class="nav-icon">☷</span>My tasks <span class="nav-soon">SOON</span></a>
+                    <a class="nav-link {{ request()->routeIs('student.groups', 'student.courses.show') ? 'active' : '' }}" href="{{ route('student.groups') }}"><span class="nav-icon">♧</span>Group workspace</a>
+                    <a class="nav-link {{ request()->routeIs('student.tasks', 'student.assignments.*') ? 'active' : '' }}" href="{{ route('student.tasks') }}"><span class="nav-icon">☷</span>My tasks</a>
                     <div class="nav-caption nav-caption-spaced">ASSESSMENT</div>
                     <a class="nav-link {{ request()->routeIs('student.evaluations') ? 'active' : '' }}" href="{{ route('student.evaluations') }}"><span class="nav-icon">✧</span>Peer evaluation <span class="nav-soon">SOON</span></a>
                     <a class="nav-link {{ request()->routeIs('student.contributions') ? 'active' : '' }}" href="{{ route('student.contributions') }}"><span class="nav-icon">▥</span>My contributions <span class="nav-soon">SOON</span></a>

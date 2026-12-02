@@ -2,18 +2,23 @@
 
 Trackify is a Laravel web app for organizing group assignments and making student contributions easier to follow. This build follows the student and lecturer workflows in the FYP1 report.
 
-## Stage 1
+## Current build
 
-The first build stage provides the foundation for the rest of the platform:
+The current build includes the first two project stages:
 
 - Student and lecturer account registration, sign in, and sign out
 - Role-specific dashboards and navigation
 - Lecturer course creation with a shareable join code
-- Assignment creation with a due date
+- Assignment creation and editing with individual/group type, a due date, an optional instruction file, and lecturer-set group size
+- Lecturer assignment detail pages with instructions, attachment links, and student group lists
+- Lecturer course and assignment deletion with related enrollments, groups, and attachment files cleaned up
 - Student course joining by code
-- A responsive page for each main workflow in the report
+- Students can create or join groups for group assignments, with one group per student per assignment and lecturer-set size limits
+- Student access to assignment instructions and authorized file downloads
+- Lecturer assignment monitor with assignment types and group counts
+- Responsive pages for the current student and lecturer workflows
 
-Group formation, task assignment and progress, file uploads, peer evaluation, contribution scoring, and lecturer reports are shown as planned screens. Their working flows belong to the next stages.
+Individual per-student task titles have been replaced by assignment-level work types. Student submissions, peer evaluation, contribution scoring, and lecturer contribution reports remain planned for later stages.
 
 ## Run locally with XAMPP
 

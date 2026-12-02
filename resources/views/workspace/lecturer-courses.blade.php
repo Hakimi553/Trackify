@@ -17,7 +17,10 @@
     </section>
     <section class="course-list-section"><div class="section-heading section-heading-tight"><div><p class="eyebrow">YOUR CLASSES</p><h2>{{ $courses->count() }} {{ $courses->count() === 1 ? 'course' : 'courses' }}</h2></div></div>
         @forelse($courses as $course)
-            <a class="list-course-card" href="{{ route('lecturer.courses.show', $course) }}"><span class="course-symbol">{{ strtoupper(substr($course->name, 0, 1)) }}</span><span class="list-course-copy"><strong>{{ $course->name }}</strong><small>{{ $course->students_count }} students · {{ $course->assignments_count }} assignments</small></span><span class="code-pill">{{ $course->course_code }}</span><span class="row-arrow">→</span></a>
+            <div class="lecturer-course-list-item">
+                <a class="list-course-card" href="{{ route('lecturer.courses.show', $course) }}"><span class="course-symbol">{{ strtoupper(substr($course->name, 0, 1)) }}</span><span class="list-course-copy"><strong>{{ $course->name }}</strong><small>{{ $course->students_count }} students · {{ $course->assignments_count }} assignments</small></span><span class="code-pill">{{ $course->course_code }}</span><span class="row-arrow">→</span></a>
+                <form method="POST" action="{{ route('lecturer.courses.destroy', $course) }}" class="inline-delete-form" onsubmit="return confirm('Delete this course? Its assignments, groups, and student enrollments will also be removed.')">@csrf @method('DELETE')<button class="button button-danger" type="submit">Delete course</button></form>
+            </div>
         @empty
             <div class="empty-card empty-card-small"><span class="empty-icon">▤</span><h3>No courses yet</h3><p>Use the form to create your first class.</p></div>
         @endforelse

@@ -24,7 +24,7 @@
 <div class="section-heading section-heading-lower"><div><p class="eyebrow">UP NEXT</p><h2>Assignments</h2></div><a class="text-link" href="{{ route('lecturer.courses.index') }}">Manage assignments <span>→</span></a></div>
 <section class="panel assignment-panel">
     @forelse($assignments as $assignment)
-        <a class="assignment-row" href="{{ route('lecturer.courses.show', $assignment->course) }}"><span class="assignment-mark">A</span><span class="assignment-copy"><strong>{{ $assignment->title }}</strong><small>{{ $assignment->course->name }}</small></span><span class="due-date"><small>DUE</small>{{ $assignment->due_date->format('d M Y') }}</span><span class="row-arrow">→</span></a>
+        <a class="assignment-row" href="{{ route('lecturer.assignments.show', $assignment) }}"><span class="assignment-mark">A</span><span class="assignment-copy"><strong>{{ $assignment->title }}</strong><small>{{ $assignment->course->name }}</small></span><span class="due-date"><small>DUE</small>{{ $assignment->due_date->format('d M Y') }}</span><span class="row-arrow">→</span></a>
     @empty
         <div class="empty-inline"><span>No assignments yet.</span> Create one from a course workspace to give students a clear target.</div>
     @endforelse
