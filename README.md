@@ -1,6 +1,6 @@
 # Trackify
 
-Trackify is a Laravel web app for organizing group assignments and making student contributions easier to follow. This build follows the student and lecturer workflows in the FYP1 report.
+Trackify is a Laravel web app for organizing group assignments and making student contributions easier to follow. 
 
 ## Current build
 
