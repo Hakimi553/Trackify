@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\WorkspaceController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,6 +25,10 @@ Route::get('/dashboard', function () {
 })->middleware('auth')->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
+
     Route::get('/lecturer', [WorkspaceController::class, 'lecturerDashboard'])->name('lecturer.dashboard');
     Route::get('/lecturer/courses', [WorkspaceController::class, 'lecturerCourses'])->name('lecturer.courses.index');
     Route::post('/lecturer/courses', [WorkspaceController::class, 'storeCourse'])->name('lecturer.courses.store');
@@ -41,11 +46,16 @@ Route::middleware('auth')->group(function () {
     Route::post('/student/courses/join', [WorkspaceController::class, 'joinCourse'])->name('student.courses.join');
     Route::get('/student/courses/{course}', [WorkspaceController::class, 'studentCourse'])->name('student.courses.show');
     Route::get('/student/assignments/{assignment}', [WorkspaceController::class, 'studentAssignment'])->name('student.assignments.show');
+    Route::post('/student/assignments/{assignment}/submission', [WorkspaceController::class, 'storeSubmission'])->name('student.assignments.submission.store');
     Route::post('/student/assignments/{assignment}/groups', [WorkspaceController::class, 'createAssignmentGroup'])->name('student.assignments.groups.store');
+    Route::put('/student/assignment-groups/{assignmentGroup}/my-task', [WorkspaceController::class, 'updateAssignmentGroupTask'])->name('student.assignment-groups.task.update');
+    Route::delete('/student/assignment-groups/{assignmentGroup}/my-task', [WorkspaceController::class, 'deleteAssignmentGroupTask'])->name('student.assignment-groups.task.destroy');
     Route::post('/student/assignment-groups/{assignmentGroup}/join', [WorkspaceController::class, 'joinAssignmentGroup'])->name('student.assignment-groups.join');
     Route::post('/student/assignment-groups/{assignmentGroup}/leave', [WorkspaceController::class, 'leaveAssignmentGroup'])->name('student.assignment-groups.leave');
     Route::delete('/student/assignment-groups/{assignmentGroup}', [WorkspaceController::class, 'deleteAssignmentGroup'])->name('student.assignment-groups.delete');
     Route::get('/assignments/{assignment}/attachment', [WorkspaceController::class, 'downloadAssignmentAttachment'])->name('assignments.attachment');
+    Route::get('/submissions/{submission}/download', [WorkspaceController::class, 'downloadSubmission'])->name('submissions.download');
+    Route::put('/lecturer/submissions/{submission}/review', [WorkspaceController::class, 'reviewSubmission'])->name('lecturer.submissions.review');
     Route::get('/student/groups', [WorkspaceController::class, 'studentGroups'])->name('student.groups');
     Route::get('/student/tasks', [WorkspaceController::class, 'studentTasks'])->name('student.tasks');
     Route::get('/student/evaluations', [WorkspaceController::class, 'studentEvaluations'])->name('student.evaluations');

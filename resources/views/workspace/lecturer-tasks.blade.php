@@ -16,7 +16,12 @@
 <section class="task-card-list">
     @forelse($assignments as $assignment)
         <article class="lecturer-monitor-assignment">
-            <div class="lecturer-monitor-copy"><div class="task-card-top"><span class="assignment-type-badge type-{{ $assignment->assignment_type }}">{{ ucfirst($assignment->assignment_type) }} assignment</span><span class="task-due">Due {{ $assignment->due_date->format('d M Y') }}</span></div><h2><a class="lecturer-assignment-title-link" href="{{ route('lecturer.assignments.show', $assignment) }}">{{ $assignment->title }}</a></h2><p>{{ $assignment->course->name }}</p></div>
+            <div class="lecturer-monitor-copy"><div class="task-card-top"><span class="assignment-type-badge type-{{ $assignment->assignment_type }}">{{ ucfirst($assignment->assignment_type) }} assignment</span><span class="task-due">Due {{ $assignment->deadlineAt()->format('d M Y, g:i A') }} MYT</span></div><h2><a class="lecturer-assignment-title-link" href="{{ route('lecturer.assignments.show', $assignment) }}">{{ $assignment->title }}</a></h2><p>{{ $assignment->course->name }}</p>
+                <div class="assignment-completion">
+                    <div class="assignment-completion-label"><strong>Completion</strong><span>@if($assignment->enrolled_students_count > 0){{ $assignment->completed_students_count }} of {{ $assignment->enrolled_students_count }} students · {{ $assignment->completion_percentage }}%@else No students enrolled · 0%@endif</span></div>
+                    <div class="assignment-progress-track" role="progressbar" aria-label="{{ $assignment->title }} completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $assignment->completion_percentage }}"><span style="width: {{ $assignment->completion_percentage }}%"></span></div>
+                </div>
+            </div>
             <div class="lecturer-monitor-actions">
                 @if($assignment->attachment_path)
                     <a class="attachment-link" href="{{ route('assignments.attachment', $assignment) }}">↓ {{ $assignment->attachment_name }}</a>

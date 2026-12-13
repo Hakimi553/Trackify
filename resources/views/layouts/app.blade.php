@@ -33,7 +33,11 @@
             </nav>
 
             <div class="sidebar-bottom">
-                <div class="profile-row"><span class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span><span class="profile-copy"><strong>{{ auth()->user()->name }}</strong><small>{{ auth()->user()->email }}</small></span></div>
+                <a class="profile-row profile-link" href="{{ route('profile.edit') }}" aria-label="Edit profile for {{ auth()->user()->name }}" title="Edit profile">
+                    <span class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
+                    <span class="profile-copy"><strong>{{ auth()->user()->name }}</strong><small>{{ auth()->user()->email }}</small></span>
+                    <span class="profile-link-arrow" aria-hidden="true">↗</span>
+                </a>
                 <form method="POST" action="{{ route('logout') }}">@csrf<button class="logout-button" type="submit">↗ <span>Sign out</span></button></form>
             </div>
         </aside>

@@ -15,7 +15,7 @@
             @foreach($course->assignments as $assignment)
                 <article class="task-card course-assignment-task-card">
                     <div class="task-card-main">
-                        <div class="task-card-top"><span class="assignment-type-badge type-{{ $assignment->assignment_type }}">{{ ucfirst($assignment->assignment_type) }} assignment</span><span class="task-due">Due {{ $assignment->due_date->format('d M Y') }}</span></div>
+                        <div class="task-card-top"><span class="assignment-type-badge type-{{ $assignment->assignment_type }}">{{ ucfirst($assignment->assignment_type) }} assignment</span><span class="task-due">Due {{ $assignment->deadlineAt()->format('d M Y, g:i A') }} MYT</span></div>
                         <h2><a class="task-open-link" href="{{ route('student.assignments.show', $assignment) }}">{{ $assignment->title }} <span aria-hidden="true">↗</span></a></h2>
                         <p class="task-card-context"><a href="{{ route('student.courses.show', $course) }}">{{ $course->name }}</a><span>·</span>Lecturer: {{ $course->lecturer->name }}</p>
                         <p class="task-description">{{ $assignment->description ?: 'Open this assignment to see the details.' }}</p>

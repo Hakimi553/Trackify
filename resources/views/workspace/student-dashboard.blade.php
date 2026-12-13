@@ -11,7 +11,7 @@
     @forelse($courses as $course)
         <a class="student-course-card" href="{{ route('student.courses.show', $course) }}" aria-label="Open {{ $course->name }} course workspace"><div class="student-course-top"><span class="course-symbol">{{ strtoupper(substr($course->name, 0, 1)) }}</span><span class="code-pill">{{ $course->course_code }}</span></div><h3>{{ $course->name }}</h3><p class="lecturer-line">Led by {{ $course->lecturer->name }}</p><div class="student-course-divider"></div><div class="mini-label">ASSIGNMENTS</div>
             @forelse($course->assignments as $assignment)
-                <div class="mini-assignment"><span class="mini-dot"></span><span>{{ $assignment->title }}</span><small>{{ $assignment->due_date->format('d M') }} · {{ ucfirst($assignment->assignment_type) }}</small></div>
+                <div class="mini-assignment"><span class="mini-dot"></span><span>{{ $assignment->title }}</span><small>{{ $assignment->deadlineAt()->format('d M, g:i A') }} MYT · {{ ucfirst($assignment->assignment_type) }}</small></div>
             @empty
                 <div class="empty-mini">Your lecturer hasn’t added assignments yet.</div>
             @endforelse

@@ -18,7 +18,7 @@
 <section class="course-assignment-list">
     @forelse($course->assignments as $assignment)
         <article class="course-assignment-card">
-            <div class="course-assignment-heading"><span class="assignment-mark">A</span><div class="course-assignment-title"><h3><a class="task-open-link" href="{{ route('student.assignments.show', $assignment) }}">{{ $assignment->title }} <span aria-hidden="true">↗</span></a></h3><span>Due {{ $assignment->due_date->format('d M Y') }}</span></div></div>
+            <div class="course-assignment-heading"><span class="assignment-mark">A</span><div class="course-assignment-title"><h3><a class="task-open-link" href="{{ route('student.assignments.show', $assignment) }}">{{ $assignment->title }} <span aria-hidden="true">↗</span></a></h3><span>Due {{ $assignment->deadlineAt()->format('d M Y, g:i A') }} MYT</span></div></div>
             <p class="course-assignment-description">{{ $assignment->description ?: 'Open this assignment to see its details.' }}</p>
             <div class="student-course-assignment-footer">
                 <span class="assignment-type-badge type-{{ $assignment->assignment_type }}">{{ ucfirst($assignment->assignment_type) }} assignment</span>
